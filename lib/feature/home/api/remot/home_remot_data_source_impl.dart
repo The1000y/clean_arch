@@ -11,8 +11,14 @@ class HomeRemotDataSourceImpl implements HomeRemotDataSource {
   HomeRemotDataSourceImpl(this.homeApiClient);
   @override
   Future<List<CategoryDto>> getCategory() async {
-    var response = await homeApiClient.getCategory();
-    return response.data ?? [];
+    try {
+      var response = await homeApiClient.getCategory();
+      return response.data ?? [];
+    } on Exception catch (e) {
+      throw e;
+    } catch (e) {
+      throw e;
+    }
   }
 
   @override
